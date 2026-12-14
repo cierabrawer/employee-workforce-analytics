@@ -1,7 +1,13 @@
+/*
+SQL script to create the schema for the workforce_analytics database.
+This script defines the structure of the database, including tables for employees, companies, employment records,
+company locations, and management relationships.
+*/
+
 CREATE DATABASE IF NOT EXISTS workforce_analytics;
 USE workforce_analytics;
 
-/*Table for employee records*/
+ -- Table for employee records
 CREATE TABLE employees (
 	employee_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 	first_name VARCHAR(50) NOT NULL,
@@ -14,7 +20,7 @@ CREATE TABLE employees (
 	PRIMARY KEY (employee_id)
 );
 
-/*Table for company records*/
+ -- Table for company records
 CREATE TABLE companies (
     company_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     company_name VARCHAR(100) NOT NULL UNIQUE,
@@ -25,7 +31,7 @@ CREATE TABLE companies (
     PRIMARY KEY (company_id)
 );
 
-/*Table for employment records*/
+ -- Table for employment records
 CREATE TABLE employment (
 	employment_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 	employee_id INT UNSIGNED NOT NULL,
@@ -38,7 +44,7 @@ CREATE TABLE employment (
     FOREIGN KEY (company_id) REFERENCES companies(company_id)
 );
 
-/*Table for locations of companies*/
+ -- Table for locations of companies
 CREATE TABLE company_locations (
     location_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 	company_id INT UNSIGNED NOT NULL,
@@ -50,7 +56,7 @@ CREATE TABLE company_locations (
     FOREIGN KEY (company_id) REFERENCES companies(company_id)
 );
 
-/*Table involving Mangement of employees in company*/
+ -- Table for management relationships
 CREATE TABLE management (
     employee_id INT UNSIGNED NOT NULL,
     manager_id INT UNSIGNED NOT NULL,
