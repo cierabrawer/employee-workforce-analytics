@@ -59,7 +59,7 @@ DECLARE ave_sal DECIMAL(12,2);
 DECLARE finished INTEGER DEFAULT 0;
 
 DECLARE ave_sal_cursor CURSOR FOR
-  SELECT industry, AVG(salary) AS average_salary
+  SELECT industry, ROUND(AVG(salary), 2) AS average_salary
   FROM employee_details
   GROUP BY industry
   ORDER BY industry;

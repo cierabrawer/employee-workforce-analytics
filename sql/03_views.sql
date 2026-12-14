@@ -53,8 +53,8 @@ SELECT
     companies.company_id,
     companies.company_name,
     COUNT(DISTINCT employment.employee_id) AS total_employees,
-    SUM(employment.salary) AS total_salary,
-    AVG(employment.salary) AS average_salary
+    ROUND(SUM(employment.salary), 2) AS total_salary,
+    ROUND(AVG(employment.salary), 2) AS average_salary
 FROM companies
 JOIN employment
     ON companies.company_id = employment.company_id
@@ -72,7 +72,7 @@ SELECT
     employees.first_name,
     employees.last_name,
     employment.salary,
-    (SELECT AVG(salary) FROM employment) AS average_salary
+    (SELECT ROUND(AVG(salary), 2) FROM employment) AS average_salary
 FROM employees
 JOIN employment
     ON employees.employee_id = employment.employee_id;
